@@ -1,0 +1,9 @@
+# Ignore everything by default
+*
+
+# Keep directories traversable so un-ignore rules can match files inside
+!*/
+
+# Keep notebooks and this ignore file tracked
+!*.ipynb
+!.gitignore
