@@ -7,3 +7,7 @@
 # Keep notebooks and this ignore file tracked
 !*.ipynb
 !.gitignore
+
+paper
+.docx
+.pdf
