@@ -11,3 +11,9 @@
 paper
 .docx
 .pdf
+
+# Project code package (model, figures, tables, cached graphs)
+!code/
+!code/**
+code/__pycache__/
+code/figures/
