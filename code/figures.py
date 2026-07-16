@@ -32,6 +32,7 @@ def phase_transition(ds):
     etas = np.round(np.arange(0.08, 0.20, 0.01), 2)
     atk = attacks(gp, 0.05, 50)
     curves = {"NN": [], "SLACK": [], "BETW": [], "SA": []}
+    half = {"NN": [], "SLACK": [], "BETW": [], "SA": []}
     for eta in etas:
         acc = {k: [] for k in curves}
         for att in atk:
@@ -42,11 +43,13 @@ def phase_transition(ds):
             M.initialize(gp, gs, eta=eta, beta=2.5)
             acc["SA"].append(M.simulate(gp, gs, att, "SA", {"phi": 1.0, "theta": 0.25})["CF"])
         for k in curves:
-            curves[k].append(np.mean(acc[k]))
+            m, h = ci(acc[k]); curves[k].append(m); half[k].append(h)
     plt.figure(figsize=(7, 4.5))
     for k, mk in [("NN", "o"), ("SLACK", "s"), ("BETW", "^"), ("SA", "D")]:
-        plt.plot(etas, curves[k], marker=mk, lw=2, label=k)
-    plt.xlabel(r"Capacity tolerance $\eta$"); plt.ylabel(r"Cascade size $CF\_Size$")
+        m = np.array(curves[k]); h = np.array(half[k])
+        plt.plot(etas, m, marker=mk, lw=2, label=k)
+        plt.fill_between(etas, np.clip(m - h, 0, 1), np.clip(m + h, 0, 1), alpha=.15)
+    plt.xlabel(r"Capacity tolerance $\eta$"); plt.ylabel(r"Cascade size $CF\_Size$ (mean, 95% CI)")
     plt.legend(); plt.grid(alpha=.3); plt.tight_layout()
     plt.savefig(os.path.join(OUT, f"phase_transition_{ds}.png"), dpi=200); plt.close()
 
@@ -84,7 +87,7 @@ def vulnerability(ds):
     tr_rank = [n for n, _ in sorted(trust.items(), key=lambda x: x[1], reverse=True)]
     ps = np.unique(np.round(np.concatenate([np.arange(.01, .11, .01), np.arange(.11, .26, .02)]), 2))
     par = dict(phi=1.0, theta=0.25)
-    rnd, rstd, dg, be, tr = [], [], [], [], []
+    rnd, rci, dg, be, tr = [], [], [], [], []
     peff = []
     for p in ps:
         k = max(1, int(p * N)); peff.append(k / N)
@@ -92,15 +95,15 @@ def vulnerability(ds):
         for _ in range(30):
             M.initialize(gp, gs, eta=0.15, beta=2.5)
             tmp.append(M.simulate(gp, gs, random.sample(nodes, k), "SA", par)["CF"])
-        rnd.append(np.mean(tmp)); rstd.append(np.std(tmp, ddof=1))
+        m, h = ci(tmp); rnd.append(m); rci.append(h)   # 95% CI (random attack, 30 trials)
         for rank, out in [(deg_rank, dg), (bet_rank, be), (tr_rank, tr)]:
             M.initialize(gp, gs, eta=0.15, beta=2.5)
-            out.append(M.simulate(gp, gs, rank[:k], "SA", par)["CF"])
+            out.append(M.simulate(gp, gs, rank[:k], "SA", par)["CF"])  # deterministic (static ranking)
     peff = np.array(peff)
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.6))
-    rnd = np.array(rnd); rstd = np.array(rstd)
-    ax[0].plot(peff, rnd, "o-", color="green", label="Random")
-    ax[0].fill_between(peff, np.clip(rnd - rstd, 0, 1), np.clip(rnd + rstd, 0, 1), color="green", alpha=.15)
+    rnd = np.array(rnd); rci = np.array(rci)
+    ax[0].plot(peff, rnd, "o-", color="green", label="Random (95% CI)")
+    ax[0].fill_between(peff, np.clip(rnd - rci, 0, 1), np.clip(rnd + rci, 0, 1), color="green", alpha=.15)
     for y, c, m, lb in [(dg, "orange", "s", "Degree"), (be, "purple", "^", "Betweenness"), (tr, "red", "D", "Trust")]:
         ax[0].plot(peff, y, marker=m, color=c, label=lb + "-targeted")
     ax[0].set_title("Total cascade"); ax[0].set_xlabel("Attack fraction $p$"); ax[0].set_ylabel(r"$CF\_Size$"); ax[0].legend(fontsize=8); ax[0].grid(alpha=.4)
@@ -239,7 +242,10 @@ def conditional(ds, rmin=0.7):
     plt.savefig(os.path.join(OUT, f"conditional_{ds}.png"), dpi=200); plt.close()
 
 
-ALL = [phase_transition, performance, vulnerability, sensitivity, decomposition, alignment, conditional]
+# `alignment` and `conditional` are superseded by the R2 factorial (factorial.py) and the
+# independent-reliability redesign (reliability_indep.py); they are kept as functions for
+# reference but excluded from the default regeneration set.
+ALL = [phase_transition, performance, vulnerability, sensitivity, decomposition]
 
 if __name__ == "__main__":
     sel = sys.argv[1:] or list(DATASETS)

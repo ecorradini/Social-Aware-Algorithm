@@ -1,7 +1,7 @@
 # Multiplex Socio-Technical Cascade Code
 
 Reference implementation for the multiplex overload-cascade study on LBSN proxy
-topologies (Gowalla, Brightkite): the multiplex-PageRank relational signal, the
+topologies (Gowalla, Brightkite): the layer-mixture PageRank relational signal, the
 Social-Aware load-redistribution policy and its baselines, the cascade simulator,
 and the capacity-controlled analyses. All figures and tables in the paper are
 regenerated from this code.
@@ -10,10 +10,16 @@ regenerated from this code.
 
 | File | Purpose |
 |---|---|
-| `model.py` | Core engine: graph loading, multiplex PageRank, cascade simulator (NN, Social-Aware, slack-aware, betweenness-aware), custom-kernel simulator, capacity-budget tools. |
-| `figures.py` | Regenerates every figure (`figures/`). |
-| `tables.py` | Reproduces every numeric table. |
-| `preprocess.py` | Builds the graphs from raw SNAP check-ins and runs the graph-construction sensitivity analysis. |
+| `model.py` | Core engine: graph loading, layer-mixture PageRank, cascade simulator (IDP/`NN`, Social-Aware, slack-aware, betweenness-aware), custom-kernel simulator, capacity-budget tools. |
+| `figures.py` | Regenerates the base figures (`figures/`). |
+| `tables.py` | Reproduces the base numeric tables. |
+| `preprocess.py` | Builds the graphs from raw SNAP check-ins; `stats` prints the preprocessing/symmetry diagnostics; `verify` proves the explicit symmetrization is a no-op; default runs the graph-construction sensitivity analysis. |
+| `stats_paired.py` | Paired-difference bootstrap CIs, paired permutation tests, TOST equivalence, interpolated critical thresholds, Gini/entropy. |
+| `stats_report.py` | Paired comparisons + TOST for the headline claims, multi-allocation random buffer, interpolated `p_c` (RC1.4/RC2.3). |
+| `factorial.py` | Full 5x5 capacity-placement x routing factorial + matched-concentration variant + matched-policy vulnerability (RC2.2); writes `factorial_<ds>.png`. |
+| `reliability_indep.py` | Independent-reliability redesign of Section 4.5 (RC2.4); writes `reliability_<ds>.png`. |
+| `synthetic_ensemble.py` | Synthetic multiplex ensemble varying overlap/degree-correlation/sparsity/size/density (RC2.7); writes `synthetic_ensemble.png`. |
+| `robustness_extra.py` | Multilayer eigenvector-versatility centrality robustness (RC2.5) + adaptive-attack robustness (RC2.6). |
 | `validate.py` | Sanity check: reproduces the published graph statistics and ablation means. |
 | `data/` | Cached graphs (`<dataset>_G_physical.pkl`, `<dataset>_G_social.pkl`). |
 
@@ -52,7 +58,9 @@ mutual-friendship tie multiplicity, max-normalized.
 ## Figure / table map
 
 - `figures.py`: `phase_transition`, `performance`, `vulnerability`, `sensitivity`
-  (phi-theta heatmap), `decomposition` (capacity-matched), `alignment`, `conditional`.
+  (phi-theta heatmap), `decomposition` (capacity-matched). (`alignment`/`conditional` are kept for
+  reference only: superseded by `factorial.py`/`reliability_indep.py` and excluded
+  from the default regeneration set.)
 - `tables.py`: `context`, `ablation`, `spearman`, `matched_buffers`, `robustness`;
   `preprocess.py`: `construction_sensitivity`.
 

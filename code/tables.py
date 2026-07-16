@@ -61,17 +61,25 @@ def matched_buffers(ds):
     atk = [random.sample(nodes, max(2, int(0.05 * len(nodes)))) for _ in range(50)]
     deg = {n: float(gp.degree(n)) for n in nodes}; pr = M.physical_pagerank(gp)
     soc = M.compute_trust(gp, gs, 1.0); M.compute_trust(gp, gs, 0.7)
-    rng = random.Random(1); rnd = {n: rng.random() for n in nodes}
     M.initialize(gp, gs, eta=0.15, beta=2.5); B = M.budget(gp, 2.5, trust)
-    bufs = {"uniform": {n: 1.0 for n in nodes}, "random": rnd, "degree": deg,
+    bufs = {"uniform": {n: 1.0 for n in nodes}, "degree": deg,
             "phys_PR": pr, "social_PR": dict(soc), "trust": dict(trust)}
     print(f"[{ds}] matched-capacity buffers (eta=0.15, 5% attack, 50 trials) CF mean+/-CI:")
+    # Deterministic-placement buffers: one placement, 50 attack realizations.
     for name, sc in bufs.items():
         cf = []
         for att in atk:
             M.initialize(gp, gs, eta=0.15, beta=0.0); M.apply_buffer(gp, gs, sc, B)
             cf.append(M.simulate(gp, gs, att, "NN", {"phi": 1.0})["CF"])
         m, h = ci(cf); print(f"    NN+{name:10s} {m:.3f}+/-{h:.3f}")
+    # Random buffer: average over 20 INDEPENDENT allocations x 50 attacks (RC2.3).
+    rcf = []
+    for a in range(20):
+        rng = random.Random(1000 + a); rnd = {n: rng.random() for n in nodes}
+        for att in atk:
+            M.initialize(gp, gs, eta=0.15, beta=0.0); M.apply_buffer(gp, gs, rnd, B)
+            rcf.append(M.simulate(gp, gs, att, "NN", {"phi": 1.0})["CF"])
+    m, h = ci(rcf); print(f"    NN+{'random':10s} {m:.3f}+/-{h:.3f}  (20 allocations x 50 attacks)")
     for name, pol, par in [("SLACK+uniform", "SLACK", {"phi": 1.0, "alpha": 1.0}), ("SA", "SA", {"phi": 1.0, "theta": 0.25})]:
         cf = []
         sc = bufs["uniform"] if "SLACK" in name else bufs["trust"]
