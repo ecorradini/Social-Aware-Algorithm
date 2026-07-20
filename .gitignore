@@ -4,6 +4,8 @@
 # Keep directories traversable so un-ignore rules can match files inside
 !*/
 
+*.md
+
 # Keep notebooks and this ignore file tracked
 !*.ipynb
 !.gitignore

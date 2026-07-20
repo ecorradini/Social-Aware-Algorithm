@@ -4,6 +4,7 @@ import random
 import numpy as np
 import networkx as nx
 import model as M
+import stats_paired as SP
 
 DATASETS = {"gowalla": 7, "brightkite": 6}
 EPS = 1e-12
@@ -93,21 +94,35 @@ def robustness(ds):
     gp, gs = M.load_graphs(ds); nodes = list(gp.nodes()); random.seed(42)
     atk = [random.sample(nodes, max(2, int(0.05 * len(nodes)))) for _ in range(30)]
     uni = {n: 1.0 for n in nodes}
-    def pair(beta, theta, lam):
+    def pair(beta, theta, lam, gamma=0.5):
         trust = M.compute_trust(gp, gs, lam)
         M.initialize(gp, gs, eta=0.15, beta=beta); B = M.budget(gp, beta, trust)
         sa, sl = [], []
         for att in atk:
             M.initialize(gp, gs, eta=0.15, beta=0.0); M.apply_buffer(gp, gs, trust, B)
-            sa.append(M.simulate(gp, gs, att, "SA", {"phi": 1.0, "theta": theta})["CF"])
+            sa.append(M.simulate(gp, gs, att, "SA", {"phi": 1.0, "theta": theta}, gamma=gamma)["CF"])
             M.initialize(gp, gs, eta=0.15, beta=0.0); M.apply_buffer(gp, gs, uni, B)
             sl.append(M.simulate(gp, gs, att, "SLACK", {"phi": 1.0, "alpha": 1.0})["CF"])
-        return np.mean(sa), np.mean(sl)
-    print(f"[{ds}] robustness (SA vs SLACK+uniform at matched capacity), CF means:")
+        return np.array(sa), np.array(sl)
+    def row(label, sa, sl):
+        d, bci = SP.paired_bootstrap_ci(sa, sl)
+        sig = "SIG" if (bci[0] > 0 or bci[1] < 0) else "ns"
+        print(f"    {label}: SA={sa.mean():.2f} SLACK={sl.mean():.2f} "
+              f"diff={d:+.3f} CI[{bci[0]:+.3f},{bci[1]:+.3f}] {sig}")
+        return sa
+    print(f"[{ds}] robustness (SA vs SLACK+uniform at matched capacity), "
+          f"per-cell paired diff (SA-SLACK) with percentile-bootstrap 95% CI over 30 shared attacks:")
     for lam in (0.3, 0.5, 0.7, 0.9):
-        sa, sl = pair(2.5, 0.25, lam); print(f"    lambda={lam}: SA={sa:.2f} SLACK={sl:.2f}")
+        row(f"lambda={lam}", *pair(2.5, 0.25, lam))
     for beta in (1.0, 1.5, 2.0, 2.5):
-        sa, sl = pair(beta, 0.25, 0.7); print(f"    beta={beta}: SA={sa:.2f} SLACK={sl:.2f}")
+        row(f"beta={beta}", *pair(beta, 0.25, 0.7))
+    print("  gamma sweep at (lambda=0.7, beta=2.5), backing 'gamma yields identical results (omitted)':")
+    ref = None
+    for g in (0.3, 0.5, 0.7):
+        sa = row(f"gamma={g}", *pair(2.5, 0.25, 0.7, gamma=g))
+        if ref is None:
+            ref = sa
+        print(f"      max per-trial |CF(gamma={g}) - CF(gamma=0.3)| = {np.max(np.abs(sa - ref)):.4f}")
 
 
 ALL = [context, ablation, spearman, matched_buffers, robustness]

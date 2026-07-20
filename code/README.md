@@ -61,7 +61,10 @@ mutual-friendship tie multiplicity, max-normalized.
   (phi-theta heatmap), `decomposition` (capacity-matched). (`alignment`/`conditional` are kept for
   reference only: superseded by `factorial.py`/`reliability_indep.py` and excluded
   from the default regeneration set.)
-- `tables.py`: `context`, `ablation`, `spearman`, `matched_buffers`, `robustness`;
+- `tables.py`: `context`, `ablation`, `spearman`, `matched_buffers`, `robustness`
+  (per-cell paired diffs + bootstrap CIs + gamma sweep);
+- `residual_probe.py`: exploratory positional probe of the matched-concentration
+  Gowalla residual (Appendix D / Table 10);
   `preprocess.py`: `construction_sensitivity`.
 
 Default operating point: eta=0.15, beta=2.5, theta=0.25, phi=1.0, lambda=0.7,
