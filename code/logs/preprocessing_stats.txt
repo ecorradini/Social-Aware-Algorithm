@@ -1,0 +1,46 @@
+
+[gowalla] preprocessing statistics (eps=0.2 km, min_samples=4, r=5 km)
+  users_sf                   6110
+  users_clustered            6102
+  users_discarded_noise      8
+  n_clusters                 188
+  users_per_cluster_min      1
+  users_per_cluster_med      1.0
+  users_per_cluster_mean     105.21
+  users_per_cluster_max      5969
+  tie_records_sf             42530
+  ties_undirected            21265
+  ties_dropped_unmapped      42
+  ties_dropped_intra_cluster 41770
+  tie_records_inter_cluster  718
+  social_arcs                108
+  social_undirected_edges    54
+  reciprocal_pct_presym      100.0
+  weight_symmetric_presym    108/108
+  reciprocal_pct             100.0
+  social_isolates            139
+  phys_edges                 7504
+
+[brightkite] preprocessing statistics (eps=0.2 km, min_samples=4, r=5 km)
+  users_sf                   3304
+  users_clustered            3288
+  users_discarded_noise      16
+  n_clusters                 144
+  users_per_cluster_min      1
+  users_per_cluster_med      1.0
+  users_per_cluster_mean     74.73
+  users_per_cluster_max      3214
+  tie_records_sf             19028
+  ties_undirected            9514
+  ties_dropped_unmapped      82
+  ties_dropped_intra_cluster 18390
+  tie_records_inter_cluster  556
+  social_arcs                76
+  social_undirected_edges    38
+  reciprocal_pct_presym      100.0
+  weight_symmetric_presym    76/76
+  reciprocal_pct             100.0
+  social_isolates            105
+  phys_edges                 4679
+[gowalla] rebuilt |arcs|=108 cached |arcs|=108 | identical(rebuilt==cached)=True | symmetric rebuilt=True cached=True
+[brightkite] rebuilt |arcs|=76 cached |arcs|=76 | identical(rebuilt==cached)=True | symmetric rebuilt=True cached=True

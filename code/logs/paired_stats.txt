@@ -1,0 +1,42 @@
+
+===== GOWALLA : paired comparisons at eta=0.15, 50 paired trials, margin=0.03 =====
+[capacity dominates]  NN_nobuf vs SLACK_unifbuf : muA=0.714 muB=0.391 diff=+0.324 CI[+0.209,+0.457] SIG perm_p=0.0002 TOST=not-equiv(p=1.000)
+[capacity dominates]  NN_nobuf vs SA_full       : muA=0.714 muB=0.353 diff=+0.362 CI[+0.229,+0.495] SIG perm_p=0.0000 TOST=not-equiv(p=1.000)
+[SA matches slack]    SA_full vs SLACK_unifbuf  : muA=0.353 muB=0.391 diff=-0.038 CI[-0.152,+0.076] ns  perm_p=0.5082 TOST=not-equiv(p=0.554)
+[trust not unique]    trust_align vs deg_align  : muA=0.126 muB=0.448 diff=-0.322 CI[-0.456,-0.189] SIG perm_p=0.0000 TOST=not-equiv(p=1.000)
+[trust not unique]    trust_align vs pr_align   : muA=0.126 muB=0.429 diff=-0.303 CI[-0.436,-0.170] SIG perm_p=0.0001 TOST=not-equiv(p=1.000)
+  zone check (SA_full - SLACK_unifbuf, paired diff & 95% CI across eta):
+    eta=0.10: diff=+0.247 CI[+0.133,+0.361] not-equiv
+    eta=0.12: diff=+0.228 CI[+0.114,+0.342] not-equiv
+    eta=0.13: diff=+0.095 CI[-0.019,+0.209] not-equiv
+    eta=0.14: diff=+0.019 CI[-0.096,+0.151] not-equiv
+    eta=0.15: diff=-0.038 CI[-0.152,+0.076] not-equiv
+    eta=0.16: diff=-0.096 CI[-0.210,+0.018] not-equiv
+    eta=0.18: diff=-0.038 CI[-0.133,+0.057] not-equiv
+
+[gowalla] random buffer over 20 allocations x 50 attacks: mean=0.497 CI[0.469,0.528] | per-allocation mean range=[0.467,0.524] (single-allocation std=0.0220)
+
+[gowalla] critical attack size p_c (linear interpolation; collapse threshold CF>=0.5 and >=0.9):
+  thr=0.5: random p_c=0.058 CI[0.053,0.062] (30 trials) | degree=0.045 betw=0.035 trust=0.025 (deterministic, static rankings)
+  thr=0.9: random p_c=0.078 CI[0.068,0.085] (30 trials) | degree=0.049 betw=0.039 trust=0.029 (deterministic, static rankings)
+
+===== BRIGHTKITE : paired comparisons at eta=0.15, 50 paired trials, margin=0.03 =====
+[capacity dominates]  NN_nobuf vs SLACK_unifbuf : muA=0.751 muB=0.145 diff=+0.606 CI[+0.474,+0.721] SIG perm_p=0.0000 TOST=not-equiv(p=1.000)
+[capacity dominates]  NN_nobuf vs SA_full       : muA=0.751 muB=0.277 diff=+0.473 CI[+0.340,+0.606] SIG perm_p=0.0000 TOST=not-equiv(p=1.000)
+[SA matches slack]    SA_full vs SLACK_unifbuf  : muA=0.277 muB=0.145 diff=+0.133 CI[+0.057,+0.228] SIG perm_p=0.0057 TOST=not-equiv(p=0.983)
+[trust not unique]    trust_align vs deg_align  : muA=0.145 muB=0.144 diff=+0.001 CI[-0.056,+0.057] ns  perm_p=0.6767 TOST=not-equiv(p=0.141)
+[trust not unique]    trust_align vs pr_align   : muA=0.145 muB=0.144 diff=+0.001 CI[-0.056,+0.057] ns  perm_p=0.6767 TOST=not-equiv(p=0.141)
+  zone check (SA_full - SLACK_unifbuf, paired diff & 95% CI across eta):
+    eta=0.10: diff=+0.247 CI[+0.134,+0.361] not-equiv
+    eta=0.12: diff=+0.360 CI[+0.245,+0.492] not-equiv
+    eta=0.13: diff=+0.265 CI[+0.152,+0.379] not-equiv
+    eta=0.14: diff=+0.171 CI[+0.076,+0.284] not-equiv
+    eta=0.15: diff=+0.133 CI[+0.057,+0.228] not-equiv
+    eta=0.16: diff=+0.114 CI[+0.038,+0.208] not-equiv
+    eta=0.18: diff=+0.039 CI[+0.000,+0.096] not-equiv
+
+[brightkite] random buffer over 20 allocations x 50 attacks: mean=0.279 CI[0.254,0.305] | per-allocation mean range=[0.201,0.353] (single-allocation std=0.0380)
+
+[brightkite] critical attack size p_c (linear interpolation; collapse threshold CF>=0.5 and >=0.9):
+  thr=0.5: random p_c=0.062 CI[0.057,0.066] (30 trials) | degree=0.045 betw=0.045 trust=0.045 (deterministic, static rankings)
+  thr=0.9: random p_c=0.087 CI[0.078,0.094] (30 trials) | degree=0.049 betw=0.049 trust=0.049 (deterministic, static rankings)

@@ -20,8 +20,10 @@ regenerated from this code.
 | `reliability_indep.py` | Independent-reliability redesign of Section 4.5 (RC2.4); writes `reliability_<ds>.png`. |
 | `synthetic_ensemble.py` | Synthetic multiplex ensemble varying overlap/degree-correlation/sparsity/size/density (RC2.7); writes `synthetic_ensemble.png`. |
 | `robustness_extra.py` | Multilayer eigenvector-versatility centrality robustness (RC2.5) + adaptive-attack robustness (RC2.6). |
+| `reliability_realizations.py` | Round-3 replication of the independent-reliability experiment over 20 further independent realizations of the latent reliability field and of its noisy estimate (panels (a)-(b) of Fig. 5; same 50 shared attacks; disjoint seeds). |
 | `validate.py` | Sanity check: reproduces the published graph statistics and ablation means. |
 | `data/` | Cached graphs (`<dataset>_G_physical.pkl`, `<dataset>_G_social.pkl`). |
+| `logs/` | Text logs produced by the analysis scripts (`stats_report.py`, `factorial.py`, `reliability_indep.py`, `reliability_realizations.py`, `synthetic_ensemble.py`, `robustness_extra.py`, `residual_probe.py`, `tables.py`, `preprocess.py stats`): every number quoted in the paper's statistical sections can be found here. |
 
 ## Requirements
 
@@ -31,6 +33,7 @@ regenerated from this code.
 
 ```bash
 python validate.py                 # check the engine against published numbers
+python reliability_realizations.py # round-3 replication of Section 4.5 over 20 realizations (~3 min)
 python figures.py                  # all figures, both datasets -> figures/
 python figures.py gowalla          # one dataset
 python tables.py                   # all tables, both datasets

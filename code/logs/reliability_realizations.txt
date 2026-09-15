@@ -1,0 +1,162 @@
+
+===== GOWALLA : 20 independent realizations per condition (eta=1.5, theta=1.0, rmin=0.0, 50 shared attacks, seeds disjoint from Fig. 5) =====
+panel (a): rho sweep at sigma=0.1
+  rho_target=0.0:
+    achieved Spearman: mean=-0.0264 sd=0.0749 range=[-0.2242,+0.1132]
+    SLR non-relational        : mean=+0.9029 sd=0.0039 range=[+0.8962,+0.9110]
+    SLR degree                : mean=+0.9030 sd=0.0045 range=[+0.8956,+0.9114]
+    SLR structural-trust      : mean=+0.8919 sd=0.0060 range=[+0.8816,+0.9052]
+    SLR estimated-reliability : mean=+0.9340 sd=0.0028 range=[+0.9284,+0.9397]
+    SLR oracle-reliability    : mean=+0.9348 sd=0.0027 range=[+0.9291,+0.9395]
+    paired gain structural-vs-non-relational: mean=-0.0109 sd=0.0041 range=[-0.0167,-0.0016]
+    realizations with paired CI > 0 (value): 0/20; with CI <= 0 (no positive value): 20/20
+    spread structural/estimated/oracle: mean=+0.0430 sd=0.0050 range=[+0.0345,+0.0508]
+    structural - oracle: mean=-0.0429 sd=0.0051 range=[-0.0508,-0.0343]
+    estimated - oracle: mean=-0.0008 sd=0.0010 range=[-0.0023,+0.0010]
+  rho_target=0.3:
+    achieved Spearman: mean=+0.2917 sd=0.0678 range=[+0.1097,+0.4020]
+    SLR non-relational        : mean=+0.9015 sd=0.0039 range=[+0.8955,+0.9087]
+    SLR degree                : mean=+0.9023 sd=0.0040 range=[+0.8958,+0.9095]
+    SLR structural-trust      : mean=+0.9038 sd=0.0051 range=[+0.8919,+0.9137]
+    SLR estimated-reliability : mean=+0.9332 sd=0.0039 range=[+0.9277,+0.9395]
+    SLR oracle-reliability    : mean=+0.9347 sd=0.0033 range=[+0.9293,+0.9400]
+    paired gain structural-vs-non-relational: mean=+0.0023 sd=0.0048 range=[-0.0062,+0.0106]
+    realizations with paired CI > 0 (value): 12/20; with CI <= 0 (no positive value): 5/20
+    spread structural/estimated/oracle: mean=+0.0309 sd=0.0053 range=[+0.0240,+0.0431]
+    structural - oracle: mean=-0.0309 sd=0.0053 range=[-0.0431,-0.0240]
+    estimated - oracle: mean=-0.0015 sd=0.0010 range=[-0.0038,+0.0001]
+  rho_target=0.6:
+    achieved Spearman: mean=+0.5788 sd=0.0382 range=[+0.5151,+0.6271]
+    SLR non-relational        : mean=+0.9020 sd=0.0028 range=[+0.8989,+0.9095]
+    SLR degree                : mean=+0.9033 sd=0.0029 range=[+0.8994,+0.9109]
+    SLR structural-trust      : mean=+0.9168 sd=0.0040 range=[+0.9086,+0.9245]
+    SLR estimated-reliability : mean=+0.9318 sd=0.0023 range=[+0.9274,+0.9369]
+    SLR oracle-reliability    : mean=+0.9328 sd=0.0025 range=[+0.9293,+0.9386]
+    paired gain structural-vs-non-relational: mean=+0.0147 sd=0.0032 range=[+0.0079,+0.0199]
+    realizations with paired CI > 0 (value): 20/20; with CI <= 0 (no positive value): 0/20
+    spread structural/estimated/oracle: mean=+0.0160 sd=0.0031 range=[+0.0106,+0.0223]
+    structural - oracle: mean=-0.0160 sd=0.0031 range=[-0.0223,-0.0106]
+    estimated - oracle: mean=-0.0011 sd=0.0006 range=[-0.0021,-0.0000]
+  rho_target=0.9:
+    achieved Spearman: mean=+0.8873 sd=0.0146 range=[+0.8641,+0.9153]
+    SLR non-relational        : mean=+0.9018 sd=0.0020 range=[+0.8983,+0.9071]
+    SLR degree                : mean=+0.9037 sd=0.0022 range=[+0.9001,+0.9099]
+    SLR structural-trust      : mean=+0.9292 sd=0.0022 range=[+0.9239,+0.9328]
+    SLR estimated-reliability : mean=+0.9296 sd=0.0022 range=[+0.9248,+0.9331]
+    SLR oracle-reliability    : mean=+0.9309 sd=0.0022 range=[+0.9258,+0.9345]
+    paired gain structural-vs-non-relational: mean=+0.0275 sd=0.0015 range=[+0.0248,+0.0309]
+    realizations with paired CI > 0 (value): 20/20; with CI <= 0 (no positive value): 0/20
+    spread structural/estimated/oracle: mean=+0.0019 sd=0.0008 range=[+0.0006,+0.0032]
+    structural - oracle: mean=-0.0016 sd=0.0011 range=[-0.0032,+0.0003]
+    estimated - oracle: mean=-0.0013 sd=0.0006 range=[-0.0022,-0.0002]
+  gain non-decreasing over all four rho levels: 20/20; gain(0) < gain(0.6) < gain(0.9): 20/20
+  at rho=0.9, oracle and estimated both above the non-relational baseline: 20/20
+panel (b): sigma sweep at rho=0.6
+  sigma=0.0:
+    SLR non-relational        : mean=+0.9020 sd=0.0028 range=[+0.8989,+0.9095]
+    SLR degree                : mean=+0.9033 sd=0.0029 range=[+0.8994,+0.9109]
+    SLR structural-trust      : mean=+0.9168 sd=0.0040 range=[+0.9086,+0.9245]
+    SLR estimated-reliability : mean=+0.9328 sd=0.0025 range=[+0.9293,+0.9386]
+    SLR oracle-reliability    : mean=+0.9328 sd=0.0025 range=[+0.9293,+0.9386]
+  sigma=0.1:
+    SLR non-relational        : mean=+0.9020 sd=0.0028 range=[+0.8989,+0.9095]
+    SLR degree                : mean=+0.9033 sd=0.0029 range=[+0.8994,+0.9109]
+    SLR structural-trust      : mean=+0.9168 sd=0.0040 range=[+0.9086,+0.9245]
+    SLR estimated-reliability : mean=+0.9318 sd=0.0023 range=[+0.9274,+0.9369]
+    SLR oracle-reliability    : mean=+0.9328 sd=0.0025 range=[+0.9293,+0.9386]
+  sigma=0.2:
+    SLR non-relational        : mean=+0.9020 sd=0.0028 range=[+0.8989,+0.9095]
+    SLR degree                : mean=+0.9033 sd=0.0029 range=[+0.8994,+0.9109]
+    SLR structural-trust      : mean=+0.9168 sd=0.0040 range=[+0.9086,+0.9245]
+    SLR estimated-reliability : mean=+0.9291 sd=0.0028 range=[+0.9233,+0.9351]
+    SLR oracle-reliability    : mean=+0.9328 sd=0.0025 range=[+0.9293,+0.9386]
+  sigma=0.4:
+    SLR non-relational        : mean=+0.9020 sd=0.0028 range=[+0.8989,+0.9095]
+    SLR degree                : mean=+0.9033 sd=0.0029 range=[+0.8994,+0.9109]
+    SLR structural-trust      : mean=+0.9168 sd=0.0040 range=[+0.9086,+0.9245]
+    SLR estimated-reliability : mean=+0.9236 sd=0.0033 range=[+0.9185,+0.9314]
+    SLR oracle-reliability    : mean=+0.9328 sd=0.0025 range=[+0.9293,+0.9386]
+  estimated-reliability SLR non-increasing in sigma: 20/20; SLR(sigma=0.4) < SLR(sigma=0): 20/20; largest local reversal = +0.0000
+  share of the oracle gain captured by the noisy estimate at sigma=0.1: mean=+0.9655 sd=0.0186 range=[+0.9345,+0.9994]
+  noisy estimate (sigma=0.4) still at or above structural trust: 19/20
+
+===== BRIGHTKITE : 20 independent realizations per condition (eta=1.5, theta=1.0, rmin=0.0, 50 shared attacks, seeds disjoint from Fig. 5) =====
+panel (a): rho sweep at sigma=0.1
+  rho_target=0.0:
+    achieved Spearman: mean=-0.0128 sd=0.0866 range=[-0.1812,+0.1286]
+    SLR non-relational        : mean=+0.9041 sd=0.0038 range=[+0.8959,+0.9115]
+    SLR degree                : mean=+0.9042 sd=0.0041 range=[+0.8953,+0.9120]
+    SLR structural-trust      : mean=+0.8993 sd=0.0066 range=[+0.8876,+0.9086]
+    SLR estimated-reliability : mean=+0.9352 sd=0.0033 range=[+0.9296,+0.9405]
+    SLR oracle-reliability    : mean=+0.9360 sd=0.0027 range=[+0.9308,+0.9396]
+    paired gain structural-vs-non-relational: mean=-0.0048 sd=0.0047 range=[-0.0128,+0.0040]
+    realizations with paired CI > 0 (value): 1/20; with CI <= 0 (no positive value): 14/20
+    spread structural/estimated/oracle: mean=+0.0369 sd=0.0054 range=[+0.0282,+0.0472]
+    structural - oracle: mean=-0.0366 sd=0.0054 range=[-0.0457,-0.0282]
+    estimated - oracle: mean=-0.0008 sd=0.0014 range=[-0.0033,+0.0015]
+  rho_target=0.3:
+    achieved Spearman: mean=+0.2910 sd=0.0824 range=[+0.1585,+0.4390]
+    SLR non-relational        : mean=+0.9039 sd=0.0034 range=[+0.8985,+0.9113]
+    SLR degree                : mean=+0.9052 sd=0.0038 range=[+0.8995,+0.9127]
+    SLR structural-trust      : mean=+0.9117 sd=0.0054 range=[+0.9005,+0.9209]
+    SLR estimated-reliability : mean=+0.9350 sd=0.0038 range=[+0.9282,+0.9424]
+    SLR oracle-reliability    : mean=+0.9361 sd=0.0036 range=[+0.9290,+0.9422]
+    paired gain structural-vs-non-relational: mean=+0.0078 sd=0.0050 range=[-0.0046,+0.0189]
+    realizations with paired CI > 0 (value): 19/20; with CI <= 0 (no positive value): 1/20
+    spread structural/estimated/oracle: mean=+0.0244 sd=0.0044 range=[+0.0183,+0.0356]
+    structural - oracle: mean=-0.0243 sd=0.0044 range=[-0.0356,-0.0183]
+    estimated - oracle: mean=-0.0011 sd=0.0012 range=[-0.0029,+0.0004]
+  rho_target=0.6:
+    achieved Spearman: mean=+0.5708 sd=0.0462 range=[+0.4800,+0.6564]
+    SLR non-relational        : mean=+0.9049 sd=0.0038 range=[+0.8989,+0.9141]
+    SLR degree                : mean=+0.9077 sd=0.0039 range=[+0.9010,+0.9166]
+    SLR structural-trust      : mean=+0.9256 sd=0.0043 range=[+0.9154,+0.9322]
+    SLR estimated-reliability : mean=+0.9343 sd=0.0026 range=[+0.9297,+0.9406]
+    SLR oracle-reliability    : mean=+0.9351 sd=0.0026 range=[+0.9309,+0.9413]
+    paired gain structural-vs-non-relational: mean=+0.0207 sd=0.0032 range=[+0.0159,+0.0278]
+    realizations with paired CI > 0 (value): 20/20; with CI <= 0 (no positive value): 0/20
+    spread structural/estimated/oracle: mean=+0.0097 sd=0.0037 range=[+0.0033,+0.0207]
+    structural - oracle: mean=-0.0095 sd=0.0036 range=[-0.0207,-0.0033]
+    estimated - oracle: mean=-0.0008 sd=0.0010 range=[-0.0023,+0.0012]
+  rho_target=0.9:
+    achieved Spearman: mean=+0.8862 sd=0.0152 range=[+0.8578,+0.9166]
+    SLR non-relational        : mean=+0.9063 sd=0.0020 range=[+0.9025,+0.9097]
+    SLR degree                : mean=+0.9107 sd=0.0020 range=[+0.9065,+0.9140]
+    SLR structural-trust      : mean=+0.9402 sd=0.0018 range=[+0.9366,+0.9435]
+    SLR estimated-reliability : mean=+0.9333 sd=0.0015 range=[+0.9295,+0.9372]
+    SLR oracle-reliability    : mean=+0.9342 sd=0.0015 range=[+0.9304,+0.9372]
+    paired gain structural-vs-non-relational: mean=+0.0338 sd=0.0013 range=[+0.0313,+0.0360]
+    realizations with paired CI > 0 (value): 20/20; with CI <= 0 (no positive value): 0/20
+    spread structural/estimated/oracle: mean=+0.0069 sd=0.0011 range=[+0.0041,+0.0088]
+    structural - oracle: mean=+0.0059 sd=0.0009 range=[+0.0041,+0.0077]
+    estimated - oracle: mean=-0.0009 sd=0.0008 range=[-0.0024,+0.0009]
+  gain non-decreasing over all four rho levels: 20/20; gain(0) < gain(0.6) < gain(0.9): 20/20
+  at rho=0.9, oracle and estimated both above the non-relational baseline: 20/20
+panel (b): sigma sweep at rho=0.6
+  sigma=0.0:
+    SLR non-relational        : mean=+0.9049 sd=0.0038 range=[+0.8989,+0.9141]
+    SLR degree                : mean=+0.9077 sd=0.0039 range=[+0.9010,+0.9166]
+    SLR structural-trust      : mean=+0.9256 sd=0.0043 range=[+0.9154,+0.9322]
+    SLR estimated-reliability : mean=+0.9351 sd=0.0026 range=[+0.9309,+0.9413]
+    SLR oracle-reliability    : mean=+0.9351 sd=0.0026 range=[+0.9309,+0.9413]
+  sigma=0.1:
+    SLR non-relational        : mean=+0.9049 sd=0.0038 range=[+0.8989,+0.9141]
+    SLR degree                : mean=+0.9077 sd=0.0039 range=[+0.9010,+0.9166]
+    SLR structural-trust      : mean=+0.9256 sd=0.0043 range=[+0.9154,+0.9322]
+    SLR estimated-reliability : mean=+0.9343 sd=0.0026 range=[+0.9297,+0.9406]
+    SLR oracle-reliability    : mean=+0.9351 sd=0.0026 range=[+0.9309,+0.9413]
+  sigma=0.2:
+    SLR non-relational        : mean=+0.9049 sd=0.0038 range=[+0.8989,+0.9141]
+    SLR degree                : mean=+0.9077 sd=0.0039 range=[+0.9010,+0.9166]
+    SLR structural-trust      : mean=+0.9256 sd=0.0043 range=[+0.9154,+0.9322]
+    SLR estimated-reliability : mean=+0.9317 sd=0.0027 range=[+0.9270,+0.9389]
+    SLR oracle-reliability    : mean=+0.9351 sd=0.0026 range=[+0.9309,+0.9413]
+  sigma=0.4:
+    SLR non-relational        : mean=+0.9049 sd=0.0038 range=[+0.8989,+0.9141]
+    SLR degree                : mean=+0.9077 sd=0.0039 range=[+0.9010,+0.9166]
+    SLR structural-trust      : mean=+0.9256 sd=0.0043 range=[+0.9154,+0.9322]
+    SLR estimated-reliability : mean=+0.9264 sd=0.0039 range=[+0.9158,+0.9344]
+    SLR oracle-reliability    : mean=+0.9351 sd=0.0026 range=[+0.9309,+0.9413]
+  estimated-reliability SLR non-increasing in sigma: 15/20; SLR(sigma=0.4) < SLR(sigma=0): 20/20; largest local reversal = +0.0012
+  share of the oracle gain captured by the noisy estimate at sigma=0.1: mean=+0.9746 sd=0.0317 range=[+0.9358,+1.0441]
+  noisy estimate (sigma=0.4) still at or above structural trust: 11/20

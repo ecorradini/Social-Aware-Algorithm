@@ -1,0 +1,72 @@
+
+===== GOWALLA factorial (eta=0.15, 50 paired trials, theta=0.25) =====
+rows=placement, cols=routing. RAW score CF_Size:
+               distance      slack     degree   PageRank relational
+  uniform          0.410      0.391      0.409      0.428      0.581
+  degree           0.486      0.448      0.486      0.485      0.562
+  phys_PR          0.486      0.448      0.466      0.466      0.581
+  social_PR        0.695      0.239      0.617      0.656      0.581
+  relational       0.543      0.220      0.522      0.541      0.353
+MATCHED-concentration (rank) CF_Size:
+               distance      slack     degree   PageRank relational
+  uniform          0.410      0.391      0.352      0.428      0.448
+  degree           0.505      0.467      0.466      0.486      0.467
+  phys_PR          0.505      0.448      0.466      0.486      0.486
+  social_PR        0.467      0.391      0.409      0.447      0.448
+  relational       0.353      0.334      0.409      0.428      0.391
+per-placement buffer concentration (Gini / entropy): raw vs matched
+  uniform     raw Gini=-0.000 ent=5.236 | matched Gini=-0.000 ent=5.236
+  degree      raw Gini=0.207 ent=5.155 | matched Gini=0.335 ent=5.041
+  phys_PR     raw Gini=0.198 ent=5.165 | matched Gini=0.335 ent=5.041
+  social_PR   raw Gini=0.941 ent=2.264 | matched Gini=0.200 ent=5.148
+  relational  raw Gini=0.705 ent=3.500 | matched Gini=0.335 ent=5.041
+interaction (aligned vs mean-misaligned routing, paired diff & 95% CI), matched concentration:
+    degree      aligned=0.466 misaligned=0.473 diff=-0.007 CI[-0.045,+0.031]
+    phys_PR     aligned=0.486 misaligned=0.467 diff=+0.019 CI[-0.020,+0.070]
+    relational  aligned=0.391 misaligned=0.391 diff=+0.000 CI[-0.076,+0.082]
+trust-vs-nonsocial at MATCHED concentration (aligned routings, paired):
+    relational-aligned vs degree-aligned: diff=-0.076 CI[-0.152,-0.018] SIG
+    relational-aligned vs phys_PR-aligned: diff=-0.095 CI[-0.171,-0.019] SIG
+[gowalla] matched-policy vulnerability: targeted CF_Size at p (deterministic static rankings)
+  degree-targeted:
+    p=0.05: uniform+slack=0.048  degree-aligned=0.048  PR-aligned=0.048  trust-aligned=1.000
+    p=0.10: uniform+slack=1.000  degree-aligned=1.000  PR-aligned=1.000  trust-aligned=1.000
+  trust-targeted:
+    p=0.05: uniform+slack=1.000  degree-aligned=1.000  PR-aligned=1.000  trust-aligned=1.000
+    p=0.10: uniform+slack=1.000  degree-aligned=1.000  PR-aligned=1.000  trust-aligned=1.000
+
+===== BRIGHTKITE factorial (eta=0.15, 50 paired trials, theta=0.25) =====
+rows=placement, cols=routing. RAW score CF_Size:
+               distance      slack     degree   PageRank relational
+  uniform          0.182      0.145      0.163      0.182      0.258
+  degree           0.333      0.182      0.219      0.238      0.333
+  phys_PR          0.239      0.163      0.182      0.201      0.277
+  social_PR        0.657      0.316      0.619      0.657      0.448
+  relational       0.448      0.240      0.372      0.429      0.277
+MATCHED-concentration (rank) CF_Size:
+               distance      slack     degree   PageRank relational
+  uniform          0.182      0.145      0.163      0.162      0.201
+  degree           0.503      0.258      0.182      0.276      0.446
+  phys_PR          0.466      0.240      0.219      0.220      0.390
+  social_PR        0.220      0.145      0.163      0.200      0.201
+  relational       0.371      0.144      0.181      0.219      0.182
+per-placement buffer concentration (Gini / entropy): raw vs matched
+  uniform     raw Gini=0.000 ent=4.970 | matched Gini=0.000 ent=4.970
+  degree      raw Gini=0.181 ent=4.914 | matched Gini=0.335 ent=4.773
+  phys_PR     raw Gini=0.145 ent=4.931 | matched Gini=0.336 ent=4.773
+  social_PR   raw Gini=0.930 ent=2.181 | matched Gini=0.205 ent=4.878
+  relational  raw Gini=0.687 ent=3.386 | matched Gini=0.336 ent=4.773
+interaction (aligned vs mean-misaligned routing, paired diff & 95% CI), matched concentration:
+    degree      aligned=0.182 misaligned=0.327 diff=-0.145 CI[-0.214,-0.076]
+    phys_PR     aligned=0.220 misaligned=0.283 diff=-0.063 CI[-0.126,-0.001]
+    relational  aligned=0.182 misaligned=0.182 diff=+0.000 CI[-0.044,+0.051]
+trust-vs-nonsocial at MATCHED concentration (aligned routings, paired):
+    relational-aligned vs degree-aligned: diff=+0.000 CI[-0.057,+0.057] ns
+    relational-aligned vs phys_PR-aligned: diff=-0.038 CI[-0.113,+0.038] ns
+[brightkite] matched-policy vulnerability: targeted CF_Size at p (deterministic static rankings)
+  degree-targeted:
+    p=0.05: uniform+slack=0.049  degree-aligned=0.049  PR-aligned=0.049  trust-aligned=0.062
+    p=0.10: uniform+slack=1.000  degree-aligned=0.993  PR-aligned=0.993  trust-aligned=1.000
+  trust-targeted:
+    p=0.05: uniform+slack=0.049  degree-aligned=0.049  PR-aligned=0.049  trust-aligned=0.056
+    p=0.10: uniform+slack=0.993  degree-aligned=0.993  PR-aligned=0.993  trust-aligned=0.993

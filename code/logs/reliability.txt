@@ -1,0 +1,46 @@
+
+===== GOWALLA independent-reliability (eta=1.5, 50 trials, rmin=0.0, theta=1.0) =====
+panel A: SLR vs corr(T,r) at sigma=0.1
+  rho_target=0.0 (spearman achieved=+0.04): non-relatio=0.903 degree=0.905 structural-=0.897 estimated-r=0.932 oracle-reli=0.934
+  rho_target=0.3 (spearman achieved=+0.37): non-relatio=0.900 degree=0.899 structural-=0.902 estimated-r=0.934 oracle-reli=0.935
+  rho_target=0.6 (spearman achieved=+0.49): non-relatio=0.893 degree=0.894 structural-=0.905 estimated-r=0.926 oracle-reli=0.927
+  rho_target=0.9 (spearman achieved=+0.88): non-relatio=0.901 degree=0.903 structural-=0.928 estimated-r=0.931 oracle-reli=0.930
+  paired: structural-trust vs non-relational (SLR diff & 95% CI):
+    rho=0.0: diff=-0.006 CI[-0.008,-0.005] no-value
+    rho=0.3: diff=+0.002 CI[+0.000,+0.004] VALUE
+    rho=0.6: diff=+0.012 CI[+0.011,+0.013] VALUE
+    rho=0.9: diff=+0.027 CI[+0.025,+0.028] VALUE
+panel B: SLR vs estimate noise sigma at corr=0.6
+  sigma=0.0: non-relatio=0.893 degree=0.894 structural-=0.905 estimated-r=0.927 oracle-reli=0.927
+  sigma=0.1: non-relatio=0.893 degree=0.894 structural-=0.905 estimated-r=0.926 oracle-reli=0.927
+  sigma=0.2: non-relatio=0.893 degree=0.894 structural-=0.905 estimated-r=0.923 oracle-reli=0.927
+  sigma=0.4: non-relatio=0.893 degree=0.894 structural-=0.905 estimated-r=0.913 oracle-reli=0.927
+panel C: SLR vs minimum acceptance rmin at corr=0.6, sigma=0.1 (rmin->1 removes the reliability channel)
+  rmin=0.0: non-relatio=0.893 degree=0.894 structural-=0.905 estimated-r=0.926 oracle-reli=0.927
+  rmin=0.25: non-relatio=0.919 degree=0.921 structural-=0.928 estimated-r=0.944 oracle-reli=0.945
+  rmin=0.5: non-relatio=0.946 degree=0.947 structural-=0.951 estimated-r=0.963 oracle-reli=0.963
+  rmin=0.75: non-relatio=0.973 degree=0.974 structural-=0.975 estimated-r=0.981 oracle-reli=0.982
+  rmin=0.95: non-relatio=0.995 degree=0.995 structural-=0.995 estimated-r=0.996 oracle-reli=0.996
+
+===== BRIGHTKITE independent-reliability (eta=1.5, 50 trials, rmin=0.0, theta=1.0) =====
+panel A: SLR vs corr(T,r) at sigma=0.1
+  rho_target=0.0 (spearman achieved=+0.02): non-relatio=0.903 degree=0.904 structural-=0.897 estimated-r=0.934 oracle-reli=0.936
+  rho_target=0.3 (spearman achieved=+0.29): non-relatio=0.908 degree=0.912 structural-=0.919 estimated-r=0.938 oracle-reli=0.938
+  rho_target=0.6 (spearman achieved=+0.47): non-relatio=0.895 degree=0.895 structural-=0.909 estimated-r=0.925 oracle-reli=0.927
+  rho_target=0.9 (spearman achieved=+0.89): non-relatio=0.907 degree=0.911 structural-=0.940 estimated-r=0.934 oracle-reli=0.935
+  paired: structural-trust vs non-relational (SLR diff & 95% CI):
+    rho=0.0: diff=-0.006 CI[-0.007,-0.005] no-value
+    rho=0.3: diff=+0.010 CI[+0.009,+0.012] VALUE
+    rho=0.6: diff=+0.014 CI[+0.013,+0.015] VALUE
+    rho=0.9: diff=+0.033 CI[+0.032,+0.034] VALUE
+panel B: SLR vs estimate noise sigma at corr=0.6
+  sigma=0.0: non-relatio=0.895 degree=0.895 structural-=0.909 estimated-r=0.927 oracle-reli=0.927
+  sigma=0.1: non-relatio=0.895 degree=0.895 structural-=0.909 estimated-r=0.925 oracle-reli=0.927
+  sigma=0.2: non-relatio=0.895 degree=0.895 structural-=0.909 estimated-r=0.923 oracle-reli=0.927
+  sigma=0.4: non-relatio=0.895 degree=0.895 structural-=0.909 estimated-r=0.913 oracle-reli=0.927
+panel C: SLR vs minimum acceptance rmin at corr=0.6, sigma=0.1 (rmin->1 removes the reliability channel)
+  rmin=0.0: non-relatio=0.895 degree=0.895 structural-=0.909 estimated-r=0.925 oracle-reli=0.927
+  rmin=0.25: non-relatio=0.921 degree=0.921 structural-=0.932 estimated-r=0.944 oracle-reli=0.946
+  rmin=0.5: non-relatio=0.948 degree=0.948 structural-=0.955 estimated-r=0.962 oracle-reli=0.964
+  rmin=0.75: non-relatio=0.974 degree=0.974 structural-=0.977 estimated-r=0.981 oracle-reli=0.982
+  rmin=0.95: non-relatio=0.995 degree=0.995 structural-=0.995 estimated-r=0.996 oracle-reli=0.996

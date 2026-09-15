@@ -1,0 +1,24 @@
+
+===== GOWALLA centrality robustness =====
+  spearman(layer-mixture, versatility) = +0.073
+  spearman(layer-mixture, social-only) = +0.628
+  spearman(layer-mixture, physical-only)= +0.098
+  spearman(versatility, physical-only)  = +0.913
+  [layer-mixture] CF: NN_nobuf=0.714  SLACK_unif=0.391  signal_full=0.126  (capacity dominates: True)
+  [versatility  ] CF: NN_nobuf=0.714  SLACK_unif=0.048  signal_full=0.050  (capacity dominates: True)
+[gowalla] static vs adaptive degree attack (SA policy, eta=0.15), CF_Size:
+    p=0.05 (k=9): static=1.000  adaptive=1.000  diff=+0.000
+    p=0.10 (k=18): static=1.000  adaptive=1.000  diff=+0.000
+    p=0.15 (k=28): static=1.000  adaptive=1.000  diff=+0.000
+
+===== BRIGHTKITE centrality robustness =====
+  spearman(layer-mixture, versatility) = +0.267
+  spearman(layer-mixture, social-only) = +0.620
+  spearman(layer-mixture, physical-only)= +0.355
+  spearman(versatility, physical-only)  = +0.935
+  [layer-mixture] CF: NN_nobuf=0.751  SLACK_unif=0.145  signal_full=0.145  (capacity dominates: True)
+  [versatility  ] CF: NN_nobuf=0.751  SLACK_unif=0.049  signal_full=0.049  (capacity dominates: True)
+[brightkite] static vs adaptive degree attack (SA policy, eta=0.15), CF_Size:
+    p=0.05 (k=7): static=1.000  adaptive=1.000  diff=+0.000
+    p=0.10 (k=14): static=1.000  adaptive=1.000  diff=+0.000
+    p=0.15 (k=21): static=1.000  adaptive=1.000  diff=+0.000

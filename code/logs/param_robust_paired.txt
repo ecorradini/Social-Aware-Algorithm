@@ -1,0 +1,33 @@
+===== tables.py robustness (paired, 30 shared 5% random attacks, percentile bootstrap seed 20240614) =====
+[gowalla] robustness (SA vs SLACK+uniform at matched capacity), per-cell paired diff (SA-SLACK) with percentile-bootstrap 95% CI over 30 shared attacks:
+    lambda=0.3: SA=0.17 SLACK=0.18 diff=-0.001 CI[-0.096,+0.094] ns
+    lambda=0.5: SA=0.27 SLACK=0.30 diff=-0.033 CI[-0.160,+0.095] ns
+    lambda=0.7: SA=0.30 SLACK=0.37 diff=-0.064 CI[-0.222,+0.095] ns
+    lambda=0.9: SA=0.46 SLACK=0.43 diff=+0.031 CI[-0.127,+0.190] ns
+    beta=1.0: SA=0.56 SLACK=0.49 diff=+0.063 CI[-0.063,+0.190] ns
+    beta=1.5: SA=0.49 SLACK=0.43 diff=+0.063 CI[-0.000,+0.158] ns
+    beta=2.0: SA=0.40 SLACK=0.43 diff=-0.032 CI[-0.127,+0.063] ns
+    beta=2.5: SA=0.30 SLACK=0.37 diff=-0.064 CI[-0.222,+0.095] ns
+  gamma sweep at (lambda=0.7, beta=2.5), backing 'gamma yields identical results (omitted)':
+    gamma=0.3: SA=0.30 SLACK=0.37 diff=-0.064 CI[-0.222,+0.095] ns
+      max per-trial |CF(gamma=0.3) - CF(gamma=0.3)| = 0.0000
+    gamma=0.5: SA=0.30 SLACK=0.37 diff=-0.064 CI[-0.222,+0.095] ns
+      max per-trial |CF(gamma=0.5) - CF(gamma=0.3)| = 0.0000
+    gamma=0.7: SA=0.30 SLACK=0.37 diff=-0.064 CI[-0.222,+0.095] ns
+      max per-trial |CF(gamma=0.7) - CF(gamma=0.3)| = 0.0000
+[brightkite] robustness (SA vs SLACK+uniform at matched capacity), per-cell paired diff (SA-SLACK) with percentile-bootstrap 95% CI over 30 shared attacks:
+    lambda=0.3: SA=0.05 SLACK=0.05 diff=-0.000 CI[-0.001,+0.000] ns
+    lambda=0.5: SA=0.14 SLACK=0.05 diff=+0.094 CI[-0.000,+0.220] ns
+    lambda=0.7: SA=0.24 SLACK=0.08 diff=+0.158 CI[+0.032,+0.284] SIG
+    lambda=0.9: SA=0.59 SLACK=0.14 diff=+0.443 CI[+0.253,+0.633] SIG
+    beta=1.0: SA=0.62 SLACK=0.33 diff=+0.284 CI[+0.125,+0.473] SIG
+    beta=1.5: SA=0.40 SLACK=0.14 diff=+0.253 CI[+0.125,+0.411] SIG
+    beta=2.0: SA=0.37 SLACK=0.14 diff=+0.222 CI[+0.095,+0.379] SIG
+    beta=2.5: SA=0.24 SLACK=0.08 diff=+0.158 CI[+0.032,+0.284] SIG
+  gamma sweep at (lambda=0.7, beta=2.5), backing 'gamma yields identical results (omitted)':
+    gamma=0.3: SA=0.24 SLACK=0.08 diff=+0.158 CI[+0.032,+0.284] SIG
+      max per-trial |CF(gamma=0.3) - CF(gamma=0.3)| = 0.0000
+    gamma=0.5: SA=0.24 SLACK=0.08 diff=+0.158 CI[+0.032,+0.284] SIG
+      max per-trial |CF(gamma=0.5) - CF(gamma=0.3)| = 0.0000
+    gamma=0.7: SA=0.24 SLACK=0.08 diff=+0.158 CI[+0.032,+0.284] SIG
+      max per-trial |CF(gamma=0.7) - CF(gamma=0.3)| = 0.0000

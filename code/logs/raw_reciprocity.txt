@@ -1,0 +1,3 @@
+===== raw SNAP friendship-file reciprocity check =====
+brightkite: directed records=428,156 self-loops=0 reciprocal=428156/428156 (100.0%) undirected=214,078
+gowalla: directed records=1,900,654 self-loops=0 reciprocal=1900654/1900654 (100.0%) undirected=950,327

@@ -1,0 +1,18 @@
+[gowalla] matched-capacity buffers (eta=0.15, 5% attack, 50 trials) CF mean+/-CI:
+    NN+uniform    0.410+/-0.129
+    NN+degree     0.486+/-0.133
+    NN+phys_PR    0.486+/-0.133
+    NN+social_PR  0.695+/-0.124
+    NN+trust      0.543+/-0.133
+    NN+random     0.497+/-0.029  (20 allocations x 50 attacks)
+    SLACK+uniform 0.391+/-0.128
+    SA            0.353+/-0.124
+[brightkite] matched-capacity buffers (eta=0.15, 5% attack, 50 trials) CF mean+/-CI:
+    NN+uniform    0.182+/-0.092
+    NN+degree     0.314+/-0.119
+    NN+phys_PR    0.239+/-0.106
+    NN+social_PR  0.657+/-0.128
+    NN+trust      0.448+/-0.131
+    NN+random     0.279+/-0.025  (20 allocations x 50 attacks)
+    SLACK+uniform 0.145+/-0.079
+    SA            0.277+/-0.114
